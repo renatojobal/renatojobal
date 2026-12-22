@@ -19,7 +19,7 @@ STYLE = re.compile(r"<style>@font-face.*?</style>", re.S)
 
 
 def woff2(src, weight, chars):
-    font = TTFont(src)
+    font = TTFont(src, recalcTimestamp=False)
     if "fvar" in font:
         axes = {a.axisTag for a in font["fvar"].axes}
         loc = {"wght": weight}
@@ -34,6 +34,7 @@ def woff2(src, weight, chars):
     sub.subset(font)
     buf = io.BytesIO()
     font.flavor = "woff2"
+    font.recalcTimestamp = False
     font.save(buf)
     return base64.b64encode(buf.getvalue()).decode()
 
